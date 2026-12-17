@@ -61,7 +61,7 @@ public class Course {
 
         registeredStudents.add(student);
 
-        // Also keep Student's registeredCourses list in sync if not already added
+
         if (!student.getRegisteredCourses().contains(this)) {
             student.getRegisteredCourses().add(this);
         }
@@ -133,14 +133,14 @@ public class Course {
     public void displayScores() {
         System.out.println("Course: " + courseName + "(" + courseId + ")");
 
-        // Header row
+
         System.out.printf("%-20s", "");
         for (Assignment assignment : assignments) {
             System.out.printf("%-15s", assignment.getAssignmentName());
         }
         System.out.printf("%-15s%n", "Final Score");
 
-        // Student rows
+
         int[] studentAverages = calcStudentsAverage();
         for (int i = 0; i < registeredStudents.size(); i++) {
             Student s = registeredStudents.get(i);
@@ -154,7 +154,7 @@ public class Course {
             System.out.printf("%-15d%n", studentAverages[i]);
         }
 
-        // Average row
+
         System.out.printf("%-20s", "Average");
         for (Assignment assignment : assignments) {
             int avg = (int) Math.round(assignment.calcAssignmentAvg());

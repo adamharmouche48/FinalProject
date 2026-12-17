@@ -47,11 +47,8 @@ public class Student {
 
         // 1. Add the course to the student's list
         registeredCourses.add(course);
-
-        // 2. Add this student to the course's registeredStudents list
         course.getRegisteredStudents().add(this);
 
-        // 3. Append null for the scores of each assignment in the course
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().add(null);
         }
